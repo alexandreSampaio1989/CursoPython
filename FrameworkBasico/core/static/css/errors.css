@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #0b0f19; /* Fundo escuro super moderno */
+    color: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    overflow: hidden;
+}
+
+/* Elementos decorativos de fundo blur (opcional, mas dá o toque premium) */
+.bg-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0,0,0,0) 70%);
+    top: 20%;
+    left: 30%;
+    z-index: 1;
+}
+
+.container {
+    text-align: center;
+    max-width: 560px;
+    width: 100%;
+    z-index: 2;
+}
+
+.error-badge {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #6366f1;
+    margin-bottom: 16px;
+    display: inline-block;
+}
+
+.error-code {
+    font-size: 10rem;
+    font-weight: 900;
+    line-height: 0.9;
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 24px;
+    letter-spacing: -0.04em;
+    animation: pulseGlow 3s ease-in-out infinite alternate;
+}
+
+.error-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.error-message {
+    font-size: 1.05rem;
+    color: #9ca3af;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.btn-home {
+    display: inline-block;
+    padding: 14px 36px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    border: none;
+    border-radius: 50px; /* Botão pílula, bem atual */
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+}
+
+.btn-home:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(168, 85, 247, 0.5);
+    opacity: 0.95;
+}
+
+.btn-home:active {
+    transform: translateY(-1px);
+}
+
+/* Animação sutil de pulso no degradê */
+@keyframes pulseGlow {
+    0% {
+        filter: drop-shadow(0 0 0px rgba(99, 102, 241, 0));
+    }
+    100% {
+        filter: drop-shadow(0 4px 20px rgba(168, 85, 247, 0.2));
+    }
+}
+
+/* Responsividade refinada */
+@media (max-width: 640px) {
+    .error-code {
+        font-size: 7.5rem;
+    }
+    .error-title {
+        font-size: 1.75rem;
+    }
+    .error-message {
+        font-size: 0.95rem;
+    }
+    .btn-home {
+        padding: 12px 30px;
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Products List</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+</head>
+<body>
+    <div class="card-centralizado">
+        <div id="flashContainer">
+          <div class="flash-message" id="msgCarregamento">
+            Mensagem do carregamento da página!
+          </div>
+        </div>
+        <a href="{% url 'index'%}" class="btn">Voltar</a>
+        <h1>Produtos</h1>
+        <hr/>
+
+        <div class="table-container">
+
+            <table class="product-table">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th class="col-price">Preço</th>
+                  <th>Estoque</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for product in products %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'product_detail' product.id %}">{{ product.title }}</a>
+                        </td>
+                        <td class="col-price">{{ product.price }}</td>
+                        {% if   product.stock == 0 %}
+                            <td><span class="badge badge-out">Esgotado</span></td>
+                        {% elif product.stock <= 10 %}
+                            <td><span class="badge badge-low">{{ product.stock }} un</span></td>
+                        {% else %}
+                            <td><span class="badge badge-ok">{{ product.stock }} un</span></td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+
+              </tbody>
+            </table>
+
+            <hr />
+
+            <!-- Botão para disparar manualmente -->
+            <a id="btnDisparar" class="btn">Disparar Flash Message</a>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="{% static 'js/messages.js' %}"></script>
+</body>
+</html>

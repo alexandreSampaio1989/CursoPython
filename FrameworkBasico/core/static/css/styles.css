@@ -1,0 +1,194 @@
+body {
+  /* Fundo escuro para a página */
+  background-color: #121212;
+  
+  /* Centralização absoluta na tela */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* --- CORREÇÃO AQUI --- */
+  /* min-height permite que a página estique para baixo se a tabela crescer */
+  min-height: 100vh;
+
+  /* Adiciona uma folga nas bordas da tela se o card ficar gigante */
+  padding: 40px 20px;
+
+  margin: 0;
+  box-sizing: border-box;
+}
+
+
+.card-centralizado {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  padding: 24px;
+  box-sizing: border-box;
+
+  /* --- MUDANÇAS PARA TORNAR DINÂMICO --- */
+
+  /* Remove o width fixo e usa max-width para não estourar em telas grandes */
+  width: 100%;
+  max-width: 800px;
+
+  /* Remove o height fixo. O card vai esticar sozinho para baixo */
+  height: auto;
+
+  /* Opcional: define uma altura mínima se não quiser que ele fique muito esmagado vazio */
+  min-height: 200px;
+}
+
+/* Estilo base do link transformado em botão */
+a.btn {
+  display: inline-block; /* Permite aplicar padding e width corretamente */
+  text-decoration: none; /* Remove o sublinhado padrão de link */
+
+  /* Cores e Fundo */
+  background-color: blueviolet;
+  color: #ffffff; /* Texto branco para dar contraste */
+
+  /* Formato e Espaçamento */
+  padding: 10px 20px;
+  border-radius: 8px; /* Bordas arredondadas suaves */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+
+  /* Sombreamento leve e elegante */
+  box-shadow: 0 4px 6px rgba(138, 43, 226, 0.15); /* Sombra suave na cor blueviolet */
+
+  /* Transição suave para todas as animações */
+  transition: all 0.2s ease-in-out;
+}
+
+/* Estado Interativo: Quando passa o mouse por cima (Hover) */
+a.btn:hover {
+  background-color: crimson;
+  color: #ffffff;
+
+  /* Efeito visual: o botão "sobe" levemente e a sombra aumenta */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(220, 20, 60, 0.25); /* Sombra na cor crimson */
+}
+
+/* Estado Interativo: Quando o botão é clicado (Active) */
+a.btn:active {
+  /* Efeito visual: o botão "afunda" ao ser clicado */
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Container que vai dentro do seu Card Centralizado */
+.table-container {
+  width: 100%;
+  overflow-x: auto; /* Garante que funcione no celular */
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  text-align: left;
+}
+
+/* Cabeçalho da Tabela */
+.product-table th {
+  background-color: #f4f6f9;
+  color: #4a5568;
+  padding: 12px 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* Linhas do Corpo da Tabela */
+.product-table td {
+  padding: 14px 16px;
+  color: #2d3748;
+  border-bottom: 1px solid #edf2f7;
+  transition: background-color 0.2s ease; /* Transição suave para a interatividade */
+}
+
+.product-table a {
+  color: #1a202c;
+}
+
+/* Efeito Interativo: Destaca a linha quando o mouse passa por cima */
+.product-table tbody tr:hover {
+  background-color: #f8fafc;
+  cursor: pointer;
+}
+
+/* Efeito Interativo Alternado (Zebrado opcional, sutil) */
+.product-table tbody tr:nth-child(even) {
+  background-color: #fcfcfc;
+}
+.product-table tbody tr:nth-child(even):hover {
+  background-color: #f8fafc;
+}
+
+/* Estilização para a coluna de Preço (Alinhada à direita) */
+.col-price {
+  text-align: right;
+  font-weight: 600;
+  color: #1a202c;
+}
+.product-table th.col-price {
+  text-align: right;
+}
+
+/* Elemento interativo visual: Badge de Estoque */
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Cores dinâmicas para o estoque */
+.badge-low {
+  background-color: #ffeeee;
+  color: #dc2626;
+}
+.badge-ok {
+  background-color: #e6f4ea;
+  color: #137333;
+}
+
+/* Container fixo no canto da tela */
+#flashContainer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+/* Base do Alerta */
+.flash-message {
+  background-color: #ffffff;
+  color: #2d3748;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 5px solid blueviolet;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  font-family: sans-serif;
+  margin-bottom: 10px;
+
+  /* Efeito de deslizamento usando transição simples */
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* Classe ativada pelo JS para MOSTRAR o alerta */
+.flash-message.visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+

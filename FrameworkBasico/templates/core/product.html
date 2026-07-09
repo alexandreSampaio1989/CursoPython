@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+</head>
+<body>
+    <div class="card-centralizado">
+        <a href="{% url 'products_lst' %}" class="btn">Voltar</a>
+        <h1>Produto</h1>
+        <span><em>{{ product.title }}</em></span>
+        <hr />
+        <h4>Preço</h4>
+        <span><em>{{ product.price }}</em></span>
+        <hr />
+        <h4>Quantidade</h4>
+        <span><em>{{ product.stock }}</em></span>
+        <hr />
+    </div>
+</body>
+</html>
